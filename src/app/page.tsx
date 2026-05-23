@@ -1,37 +1,24 @@
-import React from "react";
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Gallery from "@/components/Gallery";
-import CTA from "@/components/CTA";
-import FAQ from "@/components/FAQ";
+import Masthead from "@/components/Masthead";
+import Contents from "@/components/Contents";
+import Lede from "@/components/Lede";
+import Contributors from "@/components/Contributors";
+import Bookshelf from "@/components/Bookshelf";
+import Subscribe from "@/components/Subscribe";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      {/* Navigation */}
       <Nav />
-
-      {/* Main Sections */}
       <main className="flex-grow">
-        {/* Hero Banner */}
-        <Hero />
-
-        {/* Brand Information Section */}
-        <About />
-
-        {/* Cards Gallery Grid */}
-        <Gallery />
-
-        {/* Full-width Call to Action Band */}
-        <CTA />
-
-        {/* Accordion FAQ Section */}
-        <FAQ />
+        <Masthead />
+        <Contents />
+        <Lede />
+        <Contributors />
+        <Bookshelf />
+        <Subscribe />
       </main>
-
-      {/* Footer Block */}
       <Footer />
     </>
   );

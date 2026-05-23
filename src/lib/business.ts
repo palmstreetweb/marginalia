@@ -5,15 +5,10 @@ export interface SocialLink {
 }
 
 export interface BrandPalette {
-  /** Primary brand color used for icon backgrounds and OG accents */
   accent: string;
-  /** Foreground text/glyph color on the brand background */
   onAccent: string;
-  /** Page background for OG cards */
   bg: string;
-  /** Primary text on OG cards */
   ink: string;
-  /** Secondary text on OG cards */
   inkMuted: string;
 }
 
@@ -29,22 +24,22 @@ export interface BusinessDetails {
 }
 
 export const business: BusinessDetails = {
-  name: "STARTER CO",
-  tagline: "Build templates faster with our clean agnostic starter.",
-  email: "hello@starter.palmstreetweb.design",
-  phone: "(555) 123-4567",
-  address: "123 Palm Street, Suite 100, San Francisco, CA 94107",
-  url: "https://starter.palmstreetweb.design",
+  name: "MARGINALIA",
+  tagline: "A quarterly journal of essays, drawings, and small things written in the margins.",
+  email: "editors@marginalia.palmstreetweb.design",
+  phone: "(212) 555-0179",
+  address: "57 East Houston Street, Floor 4, New York, NY 10012",
+  url: "https://marginalia.palmstreetweb.design",
   socials: [
-    { name: "Instagram", href: "https://instagram.com/starter" },
-    { name: "LinkedIn", href: "https://linkedin.com/company/starter" },
-    { name: "X", href: "https://x.com/starter" },
+    { name: "Substack", href: "https://marginalia.substack.com" },
+    { name: "Instagram", href: "https://instagram.com/marginalia.quarterly" },
+    { name: "Library", href: "#library" },
   ],
   brand: {
-    accent: "#2563EB",
-    onAccent: "#FFFFFF",
-    bg: "#FFFFFF",
-    ink: "#111827",
-    inkMuted: "#4B5563",
+    accent: "#A1271F",
+    onAccent: "#FBF6EC",
+    bg: "#FBF6EC",
+    ink: "#1A1410",
+    inkMuted: "#5B5246",
   },
 };

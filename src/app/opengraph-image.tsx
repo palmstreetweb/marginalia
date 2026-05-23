@@ -1,12 +1,8 @@
 import { ImageResponse } from "next/og";
 import { business } from "@/lib/business";
 
-export const alt = business.name;
-export const size = {
-  width: 1200,
-  height: 630,
-};
-
+export const alt = `${business.name} — ${business.tagline}`;
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
@@ -16,100 +12,93 @@ export default async function Image() {
     (
       <div
         style={{
-          background: bg,
           width: "100%",
           height: "100%",
+          background: bg,
+          color: ink,
+          fontFamily: "serif",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          padding: "80px",
-          color: ink,
-          fontFamily: "sans-serif",
+          padding: 64,
           position: "relative",
         }}
       >
+        {/* Double rule top */}
         <div
           style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "16px",
-            background: accent,
-          }}
-        />
-
-        <div
-          style={{
-            fontSize: 40,
-            fontWeight: "bold",
-            letterSpacing: "0.1em",
             display: "flex",
-            alignItems: "center",
+            justifyContent: "space-between",
+            fontFamily: "monospace",
+            fontSize: 18,
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            color: inkMuted,
+            borderTop: `1px solid ${ink}`,
+            borderBottom: `1px solid ${ink}`,
+            paddingTop: 14,
+            paddingBottom: 14,
+            marginBottom: 24,
           }}
         >
-          <div
-            style={{
-              width: "20px",
-              height: "20px",
-              backgroundColor: accent,
-              borderRadius: "50%",
-              marginRight: "16px",
-            }}
-          />
-          {business.name}
+          <span>Volume XII · Number 4</span>
+          <span style={{ color: accent }}>Spring · MMXXVI</span>
+          <span>$18 · Quarterly</span>
         </div>
 
+        {/* Masthead title */}
         <div
           style={{
+            fontFamily: "serif",
+            fontSize: 220,
+            fontWeight: 400,
+            letterSpacing: "-0.04em",
+            color: ink,
             display: "flex",
-            flexDirection: "column",
-            maxWidth: "900px",
+            justifyContent: "center",
+            lineHeight: 1,
+            marginTop: 18,
+          }}
+        >
+          <span style={{ fontStyle: "italic", color: accent }}>M</span>arginalia
+        </div>
+
+        {/* Tagline */}
+        <div
+          style={{
+            fontFamily: "serif",
+            fontStyle: "italic",
+            fontSize: 36,
+            color: ink,
+            textAlign: "center",
+            marginTop: 24,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          {business.tagline}
+        </div>
+
+        {/* Footer rule */}
+        <div
+          style={{
             marginTop: "auto",
-            marginBottom: "auto",
+            paddingTop: 18,
+            borderTop: `1px solid ${ink}`,
+            display: "flex",
+            justifyContent: "space-between",
+            fontFamily: "monospace",
+            fontSize: 18,
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            color: ink,
           }}
         >
-          <div
-            style={{
-              fontSize: 56,
-              fontWeight: "bold",
-              lineHeight: 1.2,
-              marginBottom: "24px",
-              color: ink,
-            }}
-          >
-            {business.tagline}
-          </div>
-          <div
-            style={{
-              fontSize: 22,
-              color: inkMuted,
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <span>{business.email}</span>
-            <span style={{ margin: "0 12px" }}>•</span>
-            <span>{new URL(business.url).hostname}</span>
-          </div>
+          <span>NYC ↔ World</span>
+          <span style={{ color: accent }}>· EST. MMXII ·</span>
+          <span>{new URL(business.url).hostname}</span>
         </div>
-
-        <div
-          style={{
-            position: "absolute",
-            bottom: "80px",
-            right: "80px",
-            width: "48px",
-            height: "48px",
-            borderRadius: "50%",
-            border: `8px solid ${accent}`,
-          }}
-        />
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }
